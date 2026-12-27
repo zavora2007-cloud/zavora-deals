@@ -148,7 +148,8 @@ h1{
 .note{font-size:11px;color:#888;margin-top:8px}
 .empty{
   grid-column:1/-1;padding:35px;text-align:center;
-  color:var(--muted);background:var(--paper);border-radius:15px
+  color:var(--muted);background:var(--paper);border-radius:15px;
+  overflow-wrap:anywhere
 }
 .how{
   background:var(--paper);border-radius:18px;padding:25px;
@@ -175,7 +176,8 @@ footer{
   border-top:1px solid #343641;padding-top:15px
 }
 .status{
-  font-size:12px;color:var(--muted);margin-bottom:12px
+  font-size:12px;color:var(--muted);margin-bottom:12px;
+  overflow-wrap:anywhere
 }
 @media(max-width:850px){
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -347,42 +349,20 @@ HAND-PICKED DEALS • MULTIPLE STORES • CHECK THE FINAL PRICE BEFORE YOU BUY
 </div>
 </footer>
 
-<!-- Supabase JavaScript library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-// ==========================================
-// ZAVORA SUPABASE CONNECTION
-// ==========================================
-
-// Your existing Supabase project URL:
 const SUPABASE_URL = "https://qcnomwakexdwtsvaicja.supabase.co";
-
-// Replace this text with the SAME Supabase Publishable key
-// you already used in admin.html.
-// Do NOT use your secret key or service_role key here.
 const SUPABASE_KEY = "sb_publishable_Doe2RkJE10Un1pz4KIF8jQ_0SouhNwt";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// ==========================================
-// PAGE ELEMENTS
-// ==========================================
 
 const root = document.getElementById("products");
 const search = document.getElementById("search");
 const count = document.getElementById("count");
 const statusBox = document.getElementById("status");
 
+let db;
 let products = [];
 let category = "All";
-
-// ==========================================
-// SAFETY AND FORMATTING HELPERS
-// ==========================================
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -396,7 +376,6 @@ function escapeHTML(value) {
 
 function safeURL(value) {
   if (!value) return "";
-
   try {
     const url = new URL(value);
     if (url.protocol === "https:" || url.protocol === "http:") {
@@ -405,17 +384,12 @@ function safeURL(value) {
   } catch (error) {
     return "";
   }
-
   return "";
 }
 
 function formatPrice(value) {
   const number = Number(value);
-
-  if (!Number.isFinite(number) || number < 0) {
-    return "";
-  }
-
+  if (!Number.isFinite(number) || number < 0) return "";
   return "₹" + number.toLocaleString("en-IN", {
     maximumFractionDigits: 2
   });
@@ -423,194 +397,88 @@ function formatPrice(value) {
 
 function getStore(product) {
   const retailer = product.retailers;
-
-  if (Array.isArray(retailer)) {
-    return retailer[0]?.name || "Retailer";
-  }
-
+  if (Array.isArray(retailer)) return retailer[0]?.name || "Retailer";
   return retailer?.name || "Retailer";
 }
 
 function getEmoji(categoryName) {
   const cat = String(categoryName || "").toLowerCase();
-
   if (cat.includes("fashion") || cat.includes("cloth")) return "👕";
   if (cat.includes("electronic") || cat.includes("tech")) return "🎧";
   if (cat.includes("shoe") || cat.includes("footwear")) return "👟";
   if (cat.includes("home") || cat.includes("kitchen")) return "🏠";
   if (cat.includes("beauty")) return "🧴";
   if (cat.includes("accessor")) return "🎒";
-
   return "🛍️";
 }
 
 function matchesCategory(product) {
   if (category === "All") return true;
-
   const productCategory = String(product.category || "").toLowerCase();
   return productCategory === category.toLowerCase();
 }
-
-// ==========================================
-// LOAD PRODUCTS FROM SUPABASE
-// ==========================================
-
-async function loadProducts() {
-  statusBox.textContent = "Loading live deals...";
-  root.innerHTML = "";
-  count.textContent = "";
-
-  try {
-    const { data, error } = await db
-      .from("products")
-      .select(`
-        id,
-        title,
-        description,
-        category,
-        brand,
-        original_price,
-        deal_price,
-        image_url,
-        product_url,
-        affiliate_url,
-        in_stock,
-        is_published,
-        is_featured,
-        last_synced_at,
-        retailers(name)
-      `)
-      .eq("is_published", true)
-      .eq("in_stock", true)
-      .order("is_featured", { ascending: false })
-      .order("updated_at", { ascending: false });
-
-    if (error) {
-      throw error;
-    }
-
-    products = data || [];
-
-    statusBox.textContent = products.length
-      ? "Showing published products currently marked in stock."
-      : "No live deals have been published yet.";
-
-    renderProducts();
-
-  } catch (error) {
-    console.error("ZAVORA product loading error:", error);
-
-    products = [];
-    count.textContent = "";
-    statusBox.textContent =
-      "We couldn't load deals right now. Please try again later.";
-
-    root.innerHTML =
-      '<div class="empty">Unable to load products. Please check the Supabase connection and permissions.</div>';
-  }
-}
-
-// ==========================================
-// DISPLAY PRODUCT CARDS
-// ==========================================
 
 function createCard(product) {
   const title = escapeHTML(product.title || "Product");
   const brand = escapeHTML(product.brand || "Product");
   const store = escapeHTML(getStore(product));
-  const productCategory = escapeHTML(product.category || "");
   const imageURL = safeURL(product.image_url);
-
-  const destination = safeURL(
-    product.affiliate_url || product.product_url
-  );
+  const destination = safeURL(product.affiliate_url || product.product_url);
 
   const dealPrice = Number(product.deal_price);
   const originalPrice = Number(product.original_price);
 
-  const hasDealPrice =
-    product.deal_price !== null &&
+  const hasDealPrice = product.deal_price !== null &&
     product.deal_price !== "" &&
-    Number.isFinite(dealPrice) &&
-    dealPrice >= 0;
+    Number.isFinite(dealPrice) && dealPrice >= 0;
 
-  const hasOriginalPrice =
-    product.original_price !== null &&
+  const hasOriginalPrice = product.original_price !== null &&
     product.original_price !== "" &&
-    Number.isFinite(originalPrice) &&
-    originalPrice > 0;
-
-  let priceHTML = "";
-
-  if (hasDealPrice) {
-    priceHTML += `<span class="now">${formatPrice(dealPrice)}</span>`;
-  }
-
-  if (hasOriginalPrice && hasDealPrice && originalPrice > dealPrice) {
-    priceHTML += `<span class="was">${formatPrice(originalPrice)}</span>`;
-  }
-
-  let discountHTML = "";
-
-  if (
-    hasOriginalPrice &&
-    hasDealPrice &&
-    originalPrice > dealPrice
-  ) {
-    const discount = Math.round(
-      ((originalPrice - dealPrice) / originalPrice) * 100
-    );
-
-    const saving = originalPrice - dealPrice;
-
-    discountHTML = `
-      <span class="tag">${discount}% OFF</span>
-      <div class="off">Save ${formatPrice(saving)}</div>
-    `;
-  }
+    Number.isFinite(originalPrice) && originalPrice > 0;
 
   const imageHTML = imageURL
     ? `<img src="${escapeHTML(imageURL)}" alt="${title}" loading="lazy">`
     : `<span>${getEmoji(product.category)}</span>`;
 
+  let priceHTML = hasDealPrice
+    ? `<span class="now">${formatPrice(dealPrice)}</span>`
+    : '<span class="sub">Price unavailable</span>';
+
+  let discountHTML = "";
+  let tagHTML = "";
+  let savingHTML = "";
+
+  if (hasOriginalPrice && hasDealPrice && originalPrice > dealPrice) {
+    const discount = Math.round(
+      ((originalPrice - dealPrice) / originalPrice) * 100
+    );
+    tagHTML = `<span class="tag">${discount}% OFF</span>`;
+    savingHTML = `<div class="off">Save ${formatPrice(originalPrice - dealPrice)}</div>`;
+    priceHTML += `<span class="was">${formatPrice(originalPrice)}</span>`;
+  }
+
   const buttonHTML = destination
     ? `<a class="buy" href="${escapeHTML(destination)}"
-         target="_blank" rel="noopener noreferrer sponsored">
-         View deal →
-       </a>`
+        target="_blank" rel="noopener noreferrer sponsored">View deal →</a>`
     : `<span class="buy disabled">Link coming soon</span>`;
 
   return `
     <article class="card">
       <div class="photo">
-        ${discountHTML.includes("tag") ? discountHTML.match(/<span class="tag">.*?<\/span>/)?.[0] || "" : ""}
+        ${tagHTML}
         ${imageHTML}
       </div>
-
       <div class="cardbody">
         <div class="brand">${brand}</div>
         <div class="name">${title}</div>
-
-        <div class="prices">
-          ${priceHTML || '<span class="sub">Price unavailable</span>'}
-        </div>
-
-        ${discountHTML.includes("off") ? discountHTML.match(/<div class="off">.*?<\/div>/)?.[0] || "" : ""}
-
-        <div class="store">
-          Store: ${store}
-        </div>
-
+        <div class="prices">${priceHTML}</div>
+        ${savingHTML}
+        <div class="store">Store: ${store}</div>
         ${buttonHTML}
-
       </div>
     </article>
   `;
 }
-
-// ==========================================
-// SEARCH AND CATEGORY FILTERING
-// ==========================================
 
 function renderProducts() {
   const query = search.value.trim().toLowerCase();
@@ -634,40 +502,88 @@ function renderProducts() {
       <div class="empty">
         No deals match your search or category.
         Try another word or select All deals.
-      </div>
-    `;
+      </div>`;
     return;
   }
 
   root.innerHTML = filtered.map(createCard).join("");
 }
 
-// ==========================================
-// CATEGORY BUTTONS
-// ==========================================
+async function loadProducts() {
+  statusBox.textContent = "Connecting to ZAVORA...";
+  root.innerHTML = "";
+  count.textContent = "";
+
+  try {
+    if (!window.supabase) {
+      throw new Error("Supabase JavaScript library did not load. Check your internet connection.");
+    }
+
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const { data, error } = await db
+      .from("products")
+      .select(`
+        id,
+        title,
+        description,
+        category,
+        brand,
+        original_price,
+        deal_price,
+        image_url,
+        product_url,
+        affiliate_url,
+        in_stock,
+        is_published,
+        is_featured,
+        last_synced_at,
+        updated_at,
+        retailers(name)
+      `)
+      .eq("is_published", true)
+      .eq("in_stock", true)
+      .order("is_featured", { ascending: false })
+      .order("updated_at", { ascending: false });
+
+    if (error) throw error;
+
+    products = data || [];
+
+    statusBox.textContent = products.length
+      ? "Showing published products currently marked in stock."
+      : "No live deals have been published yet.";
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("ZAVORA product loading error:", error);
+
+    products = [];
+    count.textContent = "0 live deals";
+
+    statusBox.textContent = "Supabase error: " +
+      (error.message || "Unknown error");
+
+    root.innerHTML =
+      '<div class="empty">Error details: ' +
+      escapeHTML(error.message || "Unknown error") +
+      '</div>';
+  }
+}
 
 document.querySelectorAll(".chip").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".chip").forEach(item => {
       item.classList.remove("active");
     });
-
     button.classList.add("active");
     category = button.dataset.cat;
-
     renderProducts();
   });
 });
 
-// ==========================================
-// SEARCH
-// ==========================================
-
 search.addEventListener("input", renderProducts);
-
-// ==========================================
-// START
-// ==========================================
 
 loadProducts();
 </script>
