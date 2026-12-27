@@ -934,7 +934,7 @@ function createCard(product) {
   const store = escapeHTML(storeName);
 
   const imageURL = safeURL(product.image_url);
-  const destination = safeURL(product.affiliate_url || product.product_url);
+  const destination = safeURL(product.product_url);
 
   const dealPrice = Number(product.deal_price);
   const originalPrice = Number(product.original_price);
@@ -981,7 +981,7 @@ function createCard(product) {
 
   const buttonHTML = destination
     ? `<a class="buy" href="${escapeHTML(destination)}"
-        target="_blank" rel="noopener noreferrer sponsored">View deal →</a>`
+        target="_blank" rel="noopener noreferrer">View deal →</a>`
     : `<span class="buy disabled">Link coming soon</span>`;
 
   return `
