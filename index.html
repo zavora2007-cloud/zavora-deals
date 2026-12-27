@@ -1,74 +1,676 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Discover hand-picked deals across fashion, electronics, home and more with ZAVORA Deals.">
 <title>ZAVORA Deals — Find the deal. Love the price.</title>
+
 <style>
-:root{--ink:#171923;--muted:#6b7280;--line:#e8e9ee;--paper:#f7f8fb;--purple:#5b4bdb;--purple2:#eeeaff;--green:#16865b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff}
-a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
-.top{background:#171923;color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.3px}
-header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
-.nav{height:76px;display:flex;align-items:center;gap:26px}.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
-.navlinks{display:flex;gap:20px;margin-left:14px;font-size:14px;color:#555}.search{margin-left:auto;display:flex;align-items:center;background:#f3f4f7;border-radius:12px;padding:0 13px;width:min(340px,34vw)}.search input{border:0;outline:0;background:transparent;padding:12px;width:100%;font-size:14px}
-.hero{background:linear-gradient(120deg,#f0edff,#faf9ff 55%,#f1f7ff);padding:55px 0 46px}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}.eyebrow{color:var(--purple);font-weight:800;font-size:12px;letter-spacing:1.8px;text-transform:uppercase}
-h1{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-2.4px;margin:14px 0}.hero p{font-size:17px;color:#626577;line-height:1.6;max-width:560px}.cta{display:inline-block;background:var(--purple);color:#fff;padding:13px 19px;border-radius:10px;font-weight:750;margin-top:12px}
-.hero-art{background:#fff;border:1px solid #e6e2ff;border-radius:24px;padding:25px;box-shadow:0 18px 55px #4c3bb51a;transform:rotate(1deg)}.deal-big{background:#171923;color:white;border-radius:17px;padding:24px}.deal-big small{color:#c9c5ff;letter-spacing:1px}.deal-big strong{display:block;font-size:43px;margin:8px 0}.deal-big p{color:#ddd;margin:0;font-size:14px}.mini-row{display:flex;gap:10px;margin-top:12px}.mini{flex:1;background:#f4f2ff;border-radius:12px;padding:13px;font-size:12px;color:#4c43a2;font-weight:700}
-.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section h2{font-size:25px;letter-spacing:-.7px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:6px}
-.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 8px}.chip{border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:white;white-space:nowrap;cursor:pointer;font-weight:650;font-size:13px}.chip.active,.chip:hover{background:var(--purple2);border-color:#c9c1ff;color:#4c3dc4}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;transition:.18s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #1b1c2510}.photo{height:178px;background:linear-gradient(135deg,#f0f1f7,#e9e9f3);display:grid;place-items:center;font-size:55px;position:relative}.tag{position:absolute;left:12px;top:12px;background:#fff;color:#b43a42;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:850}.cardbody{padding:14px}.brand{font-size:10px;color:#858997;font-weight:800;letter-spacing:1px;text-transform:uppercase}.name{font-size:14px;font-weight:750;line-height:1.35;margin:7px 0 10px;min-height:38px}.prices{display:flex;align-items:center;gap:8px}.now{font-size:19px;font-weight:900}.was{color:#9b9daa;text-decoration:line-through;font-size:12px}.off{color:var(--green);font-size:11px;font-weight:850}.store{font-size:11px;color:#7b7e8a;margin-top:7px}.buy{display:block;text-align:center;background:#171923;color:#fff;padding:10px;border-radius:9px;font-size:12px;font-weight:800;margin-top:13px}.note{font-size:11px;color:#888;margin-top:8px}
-.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:var(--paper);border-radius:15px}
-.how{background:var(--paper);border-radius:18px;padding:25px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.how b{display:block;margin:8px 0}.how p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}.num{width:30px;height:30px;border-radius:9px;background:var(--purple2);color:var(--purple);display:grid;place-items:center;font-weight:900}
-footer{background:#171923;color:white;padding:35px 0;margin-top:35px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot p{color:#b5b7c2;font-size:12px;max-width:500px;line-height:1.6}.footlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#ddd}.disclosure{font-size:11px;color:#aeb0bc;margin-top:18px;border-top:1px solid #343641;padding-top:15px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.hero-art{max-width:460px}.navlinks{display:none}.search{width:auto;flex:1}.how{grid-template-columns:1fr}}
-@media(max-width:480px){.wrap{padding:0 15px}.nav{height:64px;gap:12px}.logo{font-size:21px}.search{max-width:175px}.hero{padding:38px 0}.grid{gap:10px}.photo{height:135px;font-size:43px}.cardbody{padding:11px}.name{font-size:13px}.now{font-size:17px}.section{padding:29px 0}}
+:root{
+  --ink:#171923;--muted:#6b7280;--line:#e8e9ee;
+  --paper:#f7f8fb;--purple:#5b4bdb;
+  --purple2:#eeeaff;--green:#16865b
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,
+  Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.top{
+  background:#171923;color:#fff;text-align:center;
+  padding:9px 12px;font-size:12px;letter-spacing:.3px
+}
+header{
+  border-bottom:1px solid var(--line);background:#fff;
+  position:sticky;top:0;z-index:5
+}
+.nav{
+  height:76px;display:flex;align-items:center;gap:26px
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--purple)}
+.navlinks{
+  display:flex;gap:20px;margin-left:14px;
+  font-size:14px;color:#555
+}
+.search{
+  margin-left:auto;display:flex;align-items:center;
+  background:#f3f4f7;border-radius:12px;padding:0 13px;
+  width:min(340px,34vw)
+}
+.search input{
+  border:0;outline:0;background:transparent;
+  padding:12px;width:100%;font-size:14px
+}
+.hero{
+  background:linear-gradient(120deg,#f0edff,#faf9ff 55%,#f1f7ff);
+  padding:55px 0 46px
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.2fr .8fr;
+  align-items:center;gap:35px
+}
+.eyebrow{
+  color:var(--purple);font-weight:800;font-size:12px;
+  letter-spacing:1.8px;text-transform:uppercase
+}
+h1{
+  font-size:clamp(38px,5vw,60px);line-height:1.04;
+  letter-spacing:-2.4px;margin:14px 0
+}
+.hero p{
+  font-size:17px;color:#626577;line-height:1.6;max-width:560px
+}
+.cta{
+  display:inline-block;background:var(--purple);color:#fff;
+  padding:13px 19px;border-radius:10px;font-weight:750;margin-top:12px
+}
+.hero-art{
+  background:#fff;border:1px solid #e6e2ff;border-radius:24px;
+  padding:25px;box-shadow:0 18px 55px #4c3bb51a;
+  transform:rotate(1deg)
+}
+.deal-big{
+  background:#171923;color:white;border-radius:17px;padding:24px
+}
+.deal-big small{color:#c9c5ff;letter-spacing:1px}
+.deal-big strong{display:block;font-size:43px;margin:8px 0}
+.deal-big p{color:#ddd;margin:0;font-size:14px}
+.mini-row{display:flex;gap:10px;margin-top:12px}
+.mini{
+  flex:1;background:#f4f2ff;border-radius:12px;
+  padding:13px;font-size:12px;color:#4c43a2;font-weight:700
+}
+.section{padding:38px 0}
+.section-head{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:15px;margin-bottom:20px
+}
+.section h2{font-size:25px;letter-spacing:-.7px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.categories{
+  display:flex;gap:10px;overflow:auto;padding:2px 0 8px
+}
+.chip{
+  border:1px solid var(--line);border-radius:999px;padding:10px 15px;
+  background:white;white-space:nowrap;cursor:pointer;
+  font-weight:650;font-size:13px
+}
+.chip.active,.chip:hover{
+  background:var(--purple2);border-color:#c9c1ff;color:#4c3dc4
+}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{
+  border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;background:white;transition:.18s
+}
+.card:hover{
+  transform:translateY(-3px);box-shadow:0 12px 30px #1b1c2510
+}
+.photo{
+  height:178px;background:linear-gradient(135deg,#f0f1f7,#e9e9f3);
+  display:grid;place-items:center;font-size:55px;position:relative;
+  overflow:hidden
+}
+.photo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tag{
+  position:absolute;left:12px;top:12px;background:#fff;
+  color:#b43a42;border-radius:7px;padding:6px 8px;
+  font-size:11px;font-weight:850;z-index:1
+}
+.cardbody{padding:14px}
+.brand{
+  font-size:10px;color:#858997;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase
+}
+.name{
+  font-size:14px;font-weight:750;line-height:1.35;
+  margin:7px 0 10px;min-height:38px
+}
+.prices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.now{font-size:19px;font-weight:900}
+.was{
+  color:#9b9daa;text-decoration:line-through;font-size:12px
+}
+.off{color:var(--green);font-size:11px;font-weight:850;margin-top:5px}
+.store{font-size:11px;color:#7b7e8a;margin-top:7px}
+.buy{
+  display:block;text-align:center;background:#171923;color:#fff;
+  padding:10px;border-radius:9px;font-size:12px;
+  font-weight:800;margin-top:13px
+}
+.buy:hover{background:var(--purple)}
+.buy.disabled{background:#a1a1aa;cursor:not-allowed}
+.note{font-size:11px;color:#888;margin-top:8px}
+.empty{
+  grid-column:1/-1;padding:35px;text-align:center;
+  color:var(--muted);background:var(--paper);border-radius:15px
+}
+.how{
+  background:var(--paper);border-radius:18px;padding:25px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px
+}
+.how b{display:block;margin:8px 0}
+.how p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.num{
+  width:30px;height:30px;border-radius:9px;background:var(--purple2);
+  color:var(--purple);display:grid;place-items:center;font-weight:900
+}
+footer{
+  background:#171923;color:white;padding:35px 0;margin-top:35px
+}
+.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.foot p{
+  color:#b5b7c2;font-size:12px;max-width:500px;line-height:1.6
+}
+.footlinks{
+  display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#ddd
+}
+.disclosure{
+  font-size:11px;color:#aeb0bc;margin-top:18px;
+  border-top:1px solid #343641;padding-top:15px
+}
+.status{
+  font-size:12px;color:var(--muted);margin-bottom:12px
+}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:460px}
+  .navlinks{display:none}
+  .search{width:auto;flex:1}
+  .how{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .wrap{padding:0 15px}
+  .nav{height:64px;gap:12px}
+  .logo{font-size:21px}
+  .search{max-width:175px}
+  .hero{padding:38px 0}
+  .grid{gap:10px}
+  .photo{height:135px;font-size:43px}
+  .cardbody{padding:11px}
+  .name{font-size:13px}
+  .now{font-size:17px}
+  .section{padding:29px 0}
+}
 </style>
 </head>
+
 <body>
-<div class="top">HAND-PICKED DEALS • MULTIPLE STORES • CHECK THE FINAL PRICE BEFORE YOU BUY</div>
-<header><div class="wrap nav">
-<a class="logo" href="#">ZAVORA<span>.</span></a>
-<nav class="navlinks"><a href="#deals">Today's deals</a><a href="#categories">Categories</a><a href="#how">How it works</a></nav>
-<div class="search"><span>⌕</span><input id="search" placeholder="Search deals..." aria-label="Search deals"></div>
-</div></header>
+
+<div class="top">
+HAND-PICKED DEALS • MULTIPLE STORES • CHECK THE FINAL PRICE BEFORE YOU BUY
+</div>
+
+<header>
+<div class="wrap nav">
+  <a class="logo" href="#">ZAVORA<span>.</span></a>
+  <nav class="navlinks">
+    <a href="#deals">Today's deals</a>
+    <a href="#categories">Categories</a>
+    <a href="#how">How it works</a>
+  </nav>
+  <div class="search">
+    <span>⌕</span>
+    <input id="search" placeholder="Search deals..." aria-label="Search deals">
+  </div>
+</div>
+</header>
+
 <main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">The deal-finding destination</div><h1>Discover the best  deal.<br><span style="color:#5b4bdb">Love the price.</span></h1>
-<p>Discover hand-picked discounts across fashion, tech, home, beauty and more. Compare the offer, then shop directly from the retailer.</p>
-<a class="cta" href="#deals">Explore deals&nbsp; →</a></div>
-<div class="hero-art"><div class="deal-big"><small>ZAVORA DEAL RADAR</small><strong>Big finds.<br>Small prices.</strong><p>Useful products, worthwhile offers, all in one place.</p></div><div class="mini-row"><div class="mini">✦ Fashion finds</div><div class="mini">⚡ Tech deals</div><div class="mini">⌂ Home picks</div></div></div>
-</div></section>
-<section class="section wrap" id="categories"><div class="section-head"><div><h2>Shop by category</h2><div class="sub">Browse the kind of deal you're looking for.</div></div></div>
-<div class="categories" id="chips">
-<button class="chip active" data-cat="All">All deals</button><button class="chip" data-cat="Fashion">Fashion</button><button class="chip" data-cat="Electronics">Electronics</button><button class="chip" data-cat="Shoes">Shoes</button><button class="chip" data-cat="Home">Home</button><button class="chip" data-cat="Beauty">Beauty</button><button class="chip" data-cat="Accessories">Accessories</button>
-</div></section>
-<section class="section wrap" id="deals"><div class="section-head"><div><h2>Today's picks</h2><div class="sub">Demo listings — prices and links are placeholders, not live offers.</div></div><div class="sub" id="count"></div></div>
-<div class="grid" id="products"></div>
-<p class="note">Always verify the current price, seller, delivery charges, size/colour and return policy on the retailer's website before purchasing.</p>
+
+<section class="hero">
+<div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">The deal-finding destination</div>
+    <h1>Discover the best deal.<br>
+      <span style="color:#5b4bdb">Love the price.</span>
+    </h1>
+    <p>
+      Discover hand-picked discounts across fashion, tech, home,
+      beauty and more. Compare the offer, then shop directly
+      from the retailer.
+    </p>
+    <a class="cta" href="#deals">Explore deals&nbsp; →</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="deal-big">
+      <small>ZAVORA DEAL RADAR</small>
+      <strong>Big finds.<br>Small prices.</strong>
+      <p>Useful products, worthwhile offers, all in one place.</p>
+    </div>
+    <div class="mini-row">
+      <div class="mini">✦ Fashion finds</div>
+      <div class="mini">⚡ Tech deals</div>
+      <div class="mini">⌂ Home picks</div>
+    </div>
+  </div>
+</div>
 </section>
-<section class="section wrap" id="how"><div class="section-head"><div><h2>How ZAVORA works</h2><div class="sub">Simple discovery. Checkout stays with the retailer.</div></div></div>
-<div class="how"><div><div class="num">1</div><b>Discover a deal</b><p>Browse curated offers and filter by category or search for a product.</p></div><div><div class="num">2</div><b>Check the retailer</b><p>Open the original product page to confirm the latest price and availability.</p></div><div><div class="num">3</div><b>Shop there</b><p>Complete payment and delivery with the retailer. ZAVORA does not take the order.</p></div></div></section>
+
+<section class="section wrap" id="categories">
+<div class="section-head">
+  <div>
+    <h2>Shop by category</h2>
+    <div class="sub">Browse the kind of deal you're looking for.</div>
+  </div>
+</div>
+
+<div class="categories" id="chips">
+  <button class="chip active" data-cat="All">All deals</button>
+  <button class="chip" data-cat="Fashion">Fashion</button>
+  <button class="chip" data-cat="Electronics">Electronics</button>
+  <button class="chip" data-cat="Shoes">Shoes</button>
+  <button class="chip" data-cat="Home">Home</button>
+  <button class="chip" data-cat="Beauty">Beauty</button>
+  <button class="chip" data-cat="Accessories">Accessories</button>
+</div>
+</section>
+
+<section class="section wrap" id="deals">
+<div class="section-head">
+  <div>
+    <h2>Today's picks</h2>
+    <div class="sub">Live offers from products published by ZAVORA.</div>
+  </div>
+  <div class="sub" id="count"></div>
+</div>
+
+<div class="status" id="status">Loading deals...</div>
+<div class="grid" id="products"></div>
+
+<p class="note">
+  Always verify the current price, seller, delivery charges, size/colour
+  and return policy on the retailer's website before purchasing.
+  Prices and availability may change.
+</p>
+</section>
+
+<section class="section wrap" id="how">
+<div class="section-head">
+  <div>
+    <h2>How ZAVORA works</h2>
+    <div class="sub">Simple discovery. Checkout stays with the retailer.</div>
+  </div>
+</div>
+
+<div class="how">
+  <div>
+    <div class="num">1</div>
+    <b>Discover a deal</b>
+    <p>Browse curated offers and filter by category or search for a product.</p>
+  </div>
+  <div>
+    <div class="num">2</div>
+    <b>Check the retailer</b>
+    <p>Open the original product page to confirm the latest price and availability.</p>
+  </div>
+  <div>
+    <div class="num">3</div>
+    <b>Shop there</b>
+    <p>Complete payment and delivery with the retailer. ZAVORA does not take the order.</p>
+  </div>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap"><div class="foot"><div><div class="logo">ZAVORA<span>.</span></div><p>Deals worth discovering. ZAVORA is an independent deal-discovery concept and is not affiliated with Amazon, Flipkart or Myntra.</p></div><div class="footlinks"><a href="#deals">Deals</a><a href="#categories">Categories</a><a href="mailto:hello@zavora.example">Contact</a></div></div>
-<div class="disclosure">Affiliate disclosure: Some links may be affiliate links. If you buy through them, ZAVORA may earn a commission at no extra cost to you. This demo is not yet connected to affiliate programmes. Replace this notice with each programme's required wording before publishing affiliate links.</div></div></footer>
+
+<footer>
+<div class="wrap">
+  <div class="foot">
+    <div>
+      <div class="logo">ZAVORA<span>.</span></div>
+      <p>
+        Deals worth discovering. ZAVORA is an independent deal-discovery
+        concept and is not affiliated with Amazon, Flipkart or Myntra.
+      </p>
+    </div>
+    <div class="footlinks">
+      <a href="#deals">Deals</a>
+      <a href="#categories">Categories</a>
+      <a href="mailto:hello@zavora.example">Contact</a>
+    </div>
+  </div>
+
+  <div class="disclosure">
+    Affiliate disclosure: Some links may be affiliate links. If you buy
+    through them, ZAVORA may earn a commission at no extra cost to you.
+    Only approved affiliate links should be published. Prices and
+    availability should be checked on the retailer's website.
+  </div>
+</div>
+</footer>
+
+<!-- Supabase JavaScript library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const items=[
-{cat:"Fashion",emoji:"👕",brand:"Fashion",name:"Everyday cotton crew-neck T-shirt",price:399,mrp:999,store:"Example retailer",off:60},
-{cat:"Electronics",emoji:"🎧",brand:"Audio",name:"Wireless Bluetooth headphones",price:899,mrp:1999,store:"Example retailer",off:55},
-{cat:"Shoes",emoji:"👟",brand:"Footwear",name:"Lightweight everyday sneakers",price:1199,mrp:2499,store:"Example retailer",off:52},
-{cat:"Home",emoji:"☕",brand:"Kitchen",name:"Insulated stainless-steel flask",price:499,mrp:999,store:"Example retailer",off:50},
-{cat:"Beauty",emoji:"🧴",brand:"Personal care",name:"Daily skincare essentials set",price:549,mrp:899,store:"Example retailer",off:39},
-{cat:"Accessories",emoji:"🎒",brand:"Bags",name:"Compact everyday backpack",price:699,mrp:1499,store:"Example retailer",off:53},
-{cat:"Electronics",emoji:"⌚",brand:"Wearables",name:"Fitness band with activity tracking",price:1499,mrp:2999,store:"Example retailer",off:50},
-{cat:"Home",emoji:"💡",brand:"Home",name:"Minimal LED desk lamp",price:599,mrp:1199,store:"Example retailer",off:50}
-];
-let category="All";
-const root=document.getElementById("products"),search=document.getElementById("search");
-function render(){let q=search.value.toLowerCase();let filtered=items.filter(x=>(category==="All"||x.cat===category)&&(x.name+" "+x.brand+" "+x.cat).toLowerCase().includes(q));
-document.getElementById("count").textContent=filtered.length+" demo deals";
-root.innerHTML=filtered.length?filtered.map(x=>`<article class="card"><div class="photo"><span class="tag">${x.off}% OFF*</span>${x.emoji}</div><div class="cardbody"><div class="brand">${x.brand}</div><div class="name">${x.name}</div><div class="prices"><span class="now">₹${x.price.toLocaleString("en-IN")}</span><span class="was">₹${x.mrp.toLocaleString("en-IN")}</span></div><div class="off">Illustrative saving ₹${(x.mrp-x.price).toLocaleString("en-IN")}</div><div class="store">Store: ${x.store}</div><a class="buy" href="#" onclick="alert('Demo only: replace this with your approved affiliate product URL.');return false">View deal →</a><div class="note">*Sample data — not a live discount.</div></div></article>`).join(""):'<div class="empty">No deals match your search. Try another word or category.</div>';}
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.cat;render()}));
-search.addEventListener("input",render);render();
+// ==========================================
+// ZAVORA SUPABASE CONNECTION
+// ==========================================
+
+// Your existing Supabase project URL:
+const SUPABASE_URL = "https://qcnomwakexdwtsvaicja.supabase.co";
+
+// Replace this text with the SAME Supabase Publishable key
+// you already used in admin.html.
+// Do NOT use your secret key or service_role key here.
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ==========================================
+// PAGE ELEMENTS
+// ==========================================
+
+const root = document.getElementById("products");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+const statusBox = document.getElementById("status");
+
+let products = [];
+let category = "All";
+
+// ==========================================
+// SAFETY AND FORMATTING HELPERS
+// ==========================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function safeURL(value) {
+  if (!value) return "";
+
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {
+    return "";
+  }
+
+  return "";
+}
+
+function formatPrice(value) {
+  const number = Number(value);
+
+  if (!Number.isFinite(number) || number < 0) {
+    return "";
+  }
+
+  return "₹" + number.toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
+}
+
+function getStore(product) {
+  const retailer = product.retailers;
+
+  if (Array.isArray(retailer)) {
+    return retailer[0]?.name || "Retailer";
+  }
+
+  return retailer?.name || "Retailer";
+}
+
+function getEmoji(categoryName) {
+  const cat = String(categoryName || "").toLowerCase();
+
+  if (cat.includes("fashion") || cat.includes("cloth")) return "👕";
+  if (cat.includes("electronic") || cat.includes("tech")) return "🎧";
+  if (cat.includes("shoe") || cat.includes("footwear")) return "👟";
+  if (cat.includes("home") || cat.includes("kitchen")) return "🏠";
+  if (cat.includes("beauty")) return "🧴";
+  if (cat.includes("accessor")) return "🎒";
+
+  return "🛍️";
+}
+
+function matchesCategory(product) {
+  if (category === "All") return true;
+
+  const productCategory = String(product.category || "").toLowerCase();
+  return productCategory === category.toLowerCase();
+}
+
+// ==========================================
+// LOAD PRODUCTS FROM SUPABASE
+// ==========================================
+
+async function loadProducts() {
+  statusBox.textContent = "Loading live deals...";
+  root.innerHTML = "";
+  count.textContent = "";
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select(`
+        id,
+        title,
+        description,
+        category,
+        brand,
+        original_price,
+        deal_price,
+        image_url,
+        product_url,
+        affiliate_url,
+        in_stock,
+        is_published,
+        is_featured,
+        last_synced_at,
+        retailers(name)
+      `)
+      .eq("is_published", true)
+      .eq("in_stock", true)
+      .order("is_featured", { ascending: false })
+      .order("updated_at", { ascending: false });
+
+    if (error) {
+      throw error;
+    }
+
+    products = data || [];
+
+    statusBox.textContent = products.length
+      ? "Showing published products currently marked in stock."
+      : "No live deals have been published yet.";
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("ZAVORA product loading error:", error);
+
+    products = [];
+    count.textContent = "";
+    statusBox.textContent =
+      "We couldn't load deals right now. Please try again later.";
+
+    root.innerHTML =
+      '<div class="empty">Unable to load products. Please check the Supabase connection and permissions.</div>';
+  }
+}
+
+// ==========================================
+// DISPLAY PRODUCT CARDS
+// ==========================================
+
+function createCard(product) {
+  const title = escapeHTML(product.title || "Product");
+  const brand = escapeHTML(product.brand || "Product");
+  const store = escapeHTML(getStore(product));
+  const productCategory = escapeHTML(product.category || "");
+  const imageURL = safeURL(product.image_url);
+
+  const destination = safeURL(
+    product.affiliate_url || product.product_url
+  );
+
+  const dealPrice = Number(product.deal_price);
+  const originalPrice = Number(product.original_price);
+
+  const hasDealPrice =
+    product.deal_price !== null &&
+    product.deal_price !== "" &&
+    Number.isFinite(dealPrice) &&
+    dealPrice >= 0;
+
+  const hasOriginalPrice =
+    product.original_price !== null &&
+    product.original_price !== "" &&
+    Number.isFinite(originalPrice) &&
+    originalPrice > 0;
+
+  let priceHTML = "";
+
+  if (hasDealPrice) {
+    priceHTML += `<span class="now">${formatPrice(dealPrice)}</span>`;
+  }
+
+  if (hasOriginalPrice && hasDealPrice && originalPrice > dealPrice) {
+    priceHTML += `<span class="was">${formatPrice(originalPrice)}</span>`;
+  }
+
+  let discountHTML = "";
+
+  if (
+    hasOriginalPrice &&
+    hasDealPrice &&
+    originalPrice > dealPrice
+  ) {
+    const discount = Math.round(
+      ((originalPrice - dealPrice) / originalPrice) * 100
+    );
+
+    const saving = originalPrice - dealPrice;
+
+    discountHTML = `
+      <span class="tag">${discount}% OFF</span>
+      <div class="off">Save ${formatPrice(saving)}</div>
+    `;
+  }
+
+  const imageHTML = imageURL
+    ? `<img src="${escapeHTML(imageURL)}" alt="${title}" loading="lazy">`
+    : `<span>${getEmoji(product.category)}</span>`;
+
+  const buttonHTML = destination
+    ? `<a class="buy" href="${escapeHTML(destination)}"
+         target="_blank" rel="noopener noreferrer sponsored">
+         View deal →
+       </a>`
+    : `<span class="buy disabled">Link coming soon</span>`;
+
+  return `
+    <article class="card">
+      <div class="photo">
+        ${discountHTML.includes("tag") ? discountHTML.match(/<span class="tag">.*?<\/span>/)?.[0] || "" : ""}
+        ${imageHTML}
+      </div>
+
+      <div class="cardbody">
+        <div class="brand">${brand}</div>
+        <div class="name">${title}</div>
+
+        <div class="prices">
+          ${priceHTML || '<span class="sub">Price unavailable</span>'}
+        </div>
+
+        ${discountHTML.includes("off") ? discountHTML.match(/<div class="off">.*?<\/div>/)?.[0] || "" : ""}
+
+        <div class="store">
+          Store: ${store}
+        </div>
+
+        ${buttonHTML}
+
+      </div>
+    </article>
+  `;
+}
+
+// ==========================================
+// SEARCH AND CATEGORY FILTERING
+// ==========================================
+
+function renderProducts() {
+  const query = search.value.trim().toLowerCase();
+
+  const filtered = products.filter(product => {
+    const searchable = [
+      product.title,
+      product.brand,
+      product.category,
+      getStore(product),
+      product.description
+    ].join(" ").toLowerCase();
+
+    return matchesCategory(product) && searchable.includes(query);
+  });
+
+  count.textContent = filtered.length + " live deals";
+
+  if (!filtered.length) {
+    root.innerHTML = `
+      <div class="empty">
+        No deals match your search or category.
+        Try another word or select All deals.
+      </div>
+    `;
+    return;
+  }
+
+  root.innerHTML = filtered.map(createCard).join("");
+}
+
+// ==========================================
+// CATEGORY BUTTONS
+// ==========================================
+
+document.querySelectorAll(".chip").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    category = button.dataset.cat;
+
+    renderProducts();
+  });
+});
+
+// ==========================================
+// SEARCH
+// ==========================================
+
+search.addEventListener("input", renderProducts);
+
+// ==========================================
+// START
+// ==========================================
+
+loadProducts();
 </script>
-</body></html>
+
+</body>
+</html>
