@@ -151,29 +151,69 @@
     await checkAdmin();
   }
 
-  async function loadProducts() {
-    const list = document.getElementById("products");
-    const count = document.getElementById("productCount");
+async function loadProducts() {
+  const list = document.getElementById("products");
+  const count = document.getElementById("productCount");
 
-    count.textContent = "Loading...";
-    list.innerHTML = "";
+  count.textContent = "Loading...";
+  list.innerHTML = "";
 
-    const { data, error } = await db
-      .from("products")
-      .select("id, title, deal_price, is_published")
-      .order("created_at", { ascending: false });
+  const { data, error } = await db
+    .from("products")
+    .select("id, title, deal_price, is_published")
+    .order("created_at", { ascending: false });
 
-    if (error) {
-      count.textContent = "Could not load products: " + error.message;
-      return;
-    }
+  if (error) {
+    count.textContent = "Could not load products: " + error.message;
+    return;
+  }
 
-    count.textContent = data.length + " products in database";
+  count.textContent = data.length + " products in database";
 
-    if (data.length === 0) {
-      list.textContent = "No products yet. Product imports will be connected later.";
-      return;
-    }
+  if (data.length === 0) {
+    list.textContent = "No products yet.";
+    return;
+  }
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    const title = document.createElement("strong");
+    title.textContent = product.title;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Deal price: ₹" + (product.deal_price ?? "Not set") +
+      " | Status: " +
+      (product.is_published ? "Published" : "Unpublished");
+
+    const button = document.createElement("button");
+    button.textContent = product.is_published
+      ? "Unpublish"
+      : "Publish";
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      button.textContent = "Updating...";
+
+      const { error: updateError } = await db
+        .from("products")
+        .update({ is_published: !product.is_published })
+        .eq("id", product.id);
+
+      if (updateError) {
+        alert("Update failed: " + updateError.message);
+      }
+
+      await loadProducts();
+    });
+
+    item.append(title, details, button);
+    list.appendChild(item);
+  });
+}
+
 
     data.forEach(product => {
       const item = document.createElement("div");
