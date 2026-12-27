@@ -4,110 +4,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAVORA Admin Dashboard</title>
+<meta name="theme-color" content="#100b1c">
+<title>ZAVORA | Premium Admin Portal</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f5f7;
-  color: #222;
+:root{
+  --dark:#100b1c;
+  --dark2:#1d122c;
+  --purple:#8054d6;
+  --purple-light:#a77cf0;
+  --gold:#d9b76f;
+  --text:#251a32;
+  --muted:#81778d;
+  --line:#e9e1f0;
+  --green:#16865b;
 }
 
-header {
-  background: #171717;
-  color: white;
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:#f7f4fa;
+  color:var(--text);
+  min-height:100vh;
 }
 
-header h2 { margin: 0; color: #e8bd61; }
+/* HEADER */
 
-main {
-  max-width: 1000px;
-  margin: 30px auto;
-  padding: 16px;
+header{
+  background:linear-gradient(110deg,#100b1c,#241431);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:2px solid var(--purple);
+  box-shadow:0 5px 25px #100b1c20;
 }
 
-.panel {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px #00000012;
-  margin-bottom: 20px;
+.header-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-input, button {
-  padding: 12px;
-  margin: 7px 0;
-  width: 100%;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+.header-brand img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
 }
 
-button {
-  background: #171717;
-  color: white;
-  cursor: pointer;
-  border: 0;
+.header-brand h2{
+  margin:0;
+  font-size:21px;
+  letter-spacing:2px;
+  color:white;
 }
 
-button:hover { background: #444; }
-button:disabled { opacity: .6; cursor: not-allowed; }
+.header-brand h2 span{color:var(--gold)}
 
-.hidden { display: none !important; }
-.muted { color: #777; }
-.success { color: #16865b; }
-.warning { color: #a66a00; }
-
-.product, .retailer {
-  border-bottom: 1px solid #eee;
-  padding: 14px 0;
-  overflow-wrap: anywhere;
+.header-subtitle{
+  color:#c9bad8;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
-.retailer:last-child, .product:last-child {
-  border-bottom: 0;
+/* MAIN */
+
+main{
+  max-width:1100px;
+  margin:35px auto;
+  padding:16px;
 }
 
-.status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: #eee;
-  font-size: 12px;
-  margin: 4px 4px 4px 0;
+.panel{
+  background:white;
+  padding:25px;
+  border-radius:17px;
+  box-shadow:0 8px 30px #29163c0c;
+  border:1px solid var(--line);
+  margin-bottom:23px;
 }
 
-.status.approved { background: #d9f5e7; color: #126b40; }
-.status.pending { background: #fff0c2; color: #805500; }
-.status.rejected { background: #ffe0e0; color: #a22; }
-
-.retailer-name {
-  font-size: 17px;
-  font-weight: bold;
+.panel h2{
+  margin:0 0 10px;
+  color:#241630;
+  font-size:21px;
 }
 
-#message, .error {
-  color: #b33;
-  overflow-wrap: anywhere;
+.muted{color:var(--muted)}
+.success{color:var(--green)!important}
+.warning{color:#a66a00}
+.error,#message{color:#b33;overflow-wrap:anywhere}
+
+/* LOGIN */
+
+#loginPanel{
+  max-width:440px;
+  margin:45px auto;
+  padding:34px 30px;
+  background:linear-gradient(145deg,#21142f,#120d1d);
+  color:white;
+  border:1px solid #8054d677;
+  border-radius:23px;
+  box-shadow:0 20px 65px #24133125;
+  position:relative;
+  overflow:hidden;
 }
 
-.success { color: #16865b !important; }
+#loginPanel:before{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  right:-120px;
+  top:-140px;
+  background:#8054d622;
+  pointer-events:none;
+}
 
-@media (min-width: 650px) {
-  .retailer-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 25px;
-  }
+.login-content{
+  position:relative;
+  z-index:1;
+}
+
+.login-logo{
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.login-logo img{
+  width:150px;
+  height:145px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 18px #0005);
+}
+
+.login-brand{
+  text-align:center;
+  font-size:25px;
+  letter-spacing:4px;
+  font-weight:950;
+  color:white;
+  margin:0 0 7px;
+}
+
+.login-brand span{color:var(--gold)}
+
+.login-tagline{
+  text-align:center;
+  color:#c5b6d4;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:28px;
+}
+
+#loginPanel h2{
+  color:white;
+  text-align:center;
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+#loginPanel .muted{
+  color:#c4b8d0;
+  text-align:center;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.login-label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#e8ddf2;
+  margin:15px 0 6px;
+}
+
+input{
+  padding:14px;
+  margin:0;
+  width:100%;
+  border-radius:10px;
+  border:1px solid #51405f;
+  background:#2b2038;
+  color:white;
+  outline:none;
+  font-size:14px;
+  transition:.2s;
+}
+
+input::placeholder{color:#b3a5c1}
+
+input:focus{
+  border-color:#a77cf0;
+  box-shadow:0 0 0 3px #8054d633;
+}
+
+button{
+  padding:13px 17px;
+  width:100%;
+  border-radius:9px;
+  border:0;
+  background:linear-gradient(135deg,#a77cf0,#7043c5);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+  font-size:13px;
+  margin:7px 0;
+  transition:.2s;
+}
+
+button:hover{
+  filter:brightness(1.1);
+  transform:translateY(-1px);
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+#loginBtn{
+  margin-top:23px;
+  padding:15px;
+  font-size:14px;
+  letter-spacing:.5px;
+  box-shadow:0 8px 25px #8054d655;
+}
+
+#message{
+  font-size:12px;
+  text-align:center;
+  margin-top:13px;
+  color:#ffb8b8;
+}
+
+/* DASHBOARD */
+
+.dashboard-welcome{
+  background:
+    radial-gradient(ellipse at 90% 10%,#71439a55,transparent 45%),
+    linear-gradient(120deg,#171020,#2b1940);
+  color:white;
+  border:1px solid #8054d655;
+}
+
+.dashboard-welcome h2{color:white}
+
+.dashboard-welcome p{color:#d1c4dc}
+
+.dashboard-welcome .muted{color:#d1c4dc}
+
+.dashboard-welcome button{
+  width:auto;
+  min-width:145px;
+  margin-right:8px;
+}
+
+#logoutBtn{
+  background:#4a304d;
+  border:1px solid #9b6da8;
+}
+
+#logoutBtn:hover{background:#673b70}
+
+.panel>button{
+  max-width:220px;
+}
+
+/* PRODUCTS */
+
+.product,.retailer{
+  border-bottom:1px solid #eee6f2;
+  padding:17px 0;
+  overflow-wrap:anywhere;
+}
+
+.retailer:last-child,.product:last-child{
+  border-bottom:0;
+}
+
+.product strong{
+  font-size:15px;
+  color:#291b38;
+}
+
+.product p,.retailer p{
+  font-size:13px;
+  line-height:1.6;
+}
+
+.product button{
+  max-width:170px;
+  margin-top:5px;
+}
+
+.status{
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:20px;
+  background:#eee;
+  font-size:11px;
+  font-weight:750;
+  margin:4px 4px 4px 0;
+}
+
+.status.approved{
+  background:#d9f5e7;
+  color:#126b40;
+}
+
+.status.pending{
+  background:#fff0c2;
+  color:#805500;
+}
+
+.status.rejected{
+  background:#ffe0e0;
+  color:#a22;
+}
+
+.retailer-name{
+  font-size:16px;
+  font-weight:850;
+  color:#291b38;
+  margin-bottom:8px;
+}
+
+.retailer-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 25px;
+}
+
+#retailerMessage{
+  font-size:12px;
+  margin-top:12px;
+}
+
+#retailerCount,#productCount{
+  font-size:13px;
+  font-weight:650;
+}
+
+/* FOOTER */
+
+.admin-footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#93889c;
+  font-size:11px;
+  letter-spacing:.5px;
+}
+
+.admin-footer span{color:var(--purple)}
+
+/* UTILITIES */
+
+.hidden{display:none!important}
+
+@media(max-width:650px){
+  header{padding:13px 17px}
+  .header-brand h2{font-size:18px}
+  .header-brand img{width:42px;height:42px}
+  .header-subtitle{font-size:10px}
+  main{margin:20px auto;padding:12px}
+  #loginPanel{margin:25px auto;padding:27px 21px}
+  .login-logo img{width:130px;height:125px}
+  .retailer-grid{grid-template-columns:1fr}
+  .panel{padding:19px}
+  .dashboard-welcome button{width:100%;margin:6px 0}
+  .panel>button{max-width:100%}
 }
 </style>
 </head>
@@ -115,35 +391,64 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 <body>
 
 <header>
-  <h2>ZAVORA ADMIN</h2>
-  <span>Deals Management</span>
+  <div class="header-brand">
+    <img src="zavora-lion-logo.png" alt="ZAVORA crowned lion">
+    <h2>ZAVORA<span>.</span></h2>
+  </div>
+  <div class="header-subtitle">PREMIUM ADMINISTRATION PORTAL</div>
 </header>
 
 <main>
 
+<!-- LOGIN PANEL -->
+
 <section id="loginPanel" class="panel">
-  <h2>Administrator Login</h2>
-  <p class="muted">Sign in with your ZAVORA administrator account.</p>
+  <div class="login-content">
 
-  <form id="loginForm">
-    <input id="email" type="email"
-      placeholder="Email address" autocomplete="username" required>
+    <div class="login-logo">
+      <img src="zavora-lion-logo.png" alt="ZAVORA crowned lion logo">
+    </div>
 
-    <input id="password" type="password"
-      placeholder="Password" autocomplete="current-password" required>
+    <div class="login-brand">ZAVORA<span>.</span></div>
+    <div class="login-tagline">THE ART OF DISCOVERING BETTER DEALS</div>
 
-    <button id="loginBtn" type="submit">Login</button>
-  </form>
+    <h2>Administrator Login</h2>
 
-  <p id="message"></p>
+    <p class="muted">
+      Welcome back. Sign in to access your ZAVORA management dashboard.
+    </p>
+
+    <form id="loginForm">
+
+      <label class="login-label" for="email">EMAIL ADDRESS</label>
+      <input id="email" type="email"
+        placeholder="Enter your email"
+        autocomplete="username" required>
+
+      <label class="login-label" for="password">PASSWORD</label>
+      <input id="password" type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password" required>
+
+      <button id="loginBtn" type="submit">
+        SIGN IN TO DASHBOARD →
+      </button>
+
+    </form>
+
+    <p id="message"></p>
+
+  </div>
 </section>
+
+<!-- DASHBOARD -->
 
 <section id="dashboard" class="hidden">
 
-  <div class="panel">
+  <div class="panel dashboard-welcome">
     <h2>Welcome to ZAVORA!</h2>
     <p>You are logged in as an administrator.</p>
-    <button id="refreshBtn">Refresh Products</button>
+    <button id="refreshBtn">↻ Refresh Products</button>
     <button id="logoutBtn">Logout</button>
   </div>
 
@@ -152,9 +457,11 @@ button:disabled { opacity: .6; cursor: not-allowed; }
     <p class="muted">
       View affiliate approval and product-feed connection status.
     </p>
+
     <p id="retailerCount" class="muted">Loading retailers...</p>
     <div id="retailers" class="retailer-grid"></div>
     <p id="retailerMessage" class="error"></p>
+
     <button id="refreshRetailersBtn">Refresh Retailers</button>
   </div>
 
@@ -165,7 +472,12 @@ button:disabled { opacity: .6; cursor: not-allowed; }
   </div>
 
 </section>
+
 </main>
+
+<div class="admin-footer">
+  <span>◆ ZAVORA</span> ADMINISTRATION PORTAL · SECURE MANAGEMENT
+</div>
 
 <script>
 const SUPABASE_URL = "https://qcnomwakexdwtsvaicja.supabase.co";
@@ -260,7 +572,7 @@ async function login(event) {
     message.textContent = "Login failed: " + error.message;
   } finally {
     loginBtn.disabled = false;
-    loginBtn.textContent = "Login";
+    loginBtn.textContent = "SIGN IN TO DASHBOARD →";
   }
 }
 
@@ -461,5 +773,6 @@ db?.auth.onAuthStateChange((event) => {
 
 checkAdmin();
 </script>
+
 </body>
 </html>
