@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAVORA Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      color: #222;
+    }
+    header {
+      background: #171717;
+      color: white;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h2 { margin: 0; color: #e8bd61; }
+    main {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #00000012;
+      margin-bottom: 20px;
+    }
+    input, button {
+      box-sizing: border-box;
+      padding: 12px;
+      margin: 7px 0;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #171717;
+      color: white;
+      cursor: pointer;
+      border: 0;
+    }
+    button:hover { background: #444; }
+    .hidden { display: none; }
+    .muted { color: #777; }
+    .product {
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+    }
+    #message { margin-top: 12px; color: #b33; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>ZAVORA ADMIN</h2>
+  <span>Deals Management</span>
+</header>
+
+<main>
+  <section id="loginPanel" class="panel">
+    <h2>Administrator Login</h2>
+    <p class="muted">Sign in with your ZAVORA administrator account.</p>
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <p id="message"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <h2>Welcome to ZAVORA!</h2>
+      <p>You are logged in as an administrator.</p>
+      <button id="refreshBtn">Refresh Products</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="panel">
+      <h2>Product Management</h2>
+      <p id="productCount" class="muted">Loading products...</p>
+      <div id="products"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const SUPABASE_URL = "https://qcnomwakexdwtsvaicja.supabase.co";
+  const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const loginPanel = document.getElementById("loginPanel");
+  const dashboard = document.getElementById("dashboard");
+  const message = document.getElementById("message");
+
+  async function checkAdmin() {
+    const { data: { user } } = await db.auth.getUser();
+
+    if (!user) {
+      loginPanel.classList.remove("hidden");
+      dashboard.classList.add("hidden");
+      return;
+    }
+
+    const { data, error } = await db
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error || !data) {
+      await db.auth.signOut();
+      message.textContent = "Administrator access denied.";
+      loginPanel.classList.remove("hidden");
+      dashboard.classList.add("hidden");
+      return;
+    }
+
+    loginPanel.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    loadProducts();
+  }
+
+  async function login() {
+    message.textContent = "Checking login...";
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    await checkAdmin();
+  }
+
+  async function loadProducts() {
+    const list = document.getElementById("products");
+    const count = document.getElementById("productCount");
+
+    count.textContent = "Loading...";
+    list.innerHTML = "";
+
+    const { data, error } = await db
+      .from("products")
+      .select("id, title, deal_price, is_published")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      count.textContent = "Could not load products: " + error.message;
+      return;
+    }
+
+    count.textContent = data.length + " products in database";
+
+    if (data.length === 0) {
+      list.textContent = "No products yet. Product imports will be connected later.";
+      return;
+    }
+
+    data.forEach(product => {
+      const item = document.createElement("div");
+      item.className = "product";
+
+      const title = document.createElement("strong");
+      title.textContent = product.title;
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Deal price: ₹" + (product.deal_price ?? "Not set") +
+        " | Published: " + (product.is_published ? "Yes" : "No");
+
+      item.append(title, details);
+      list.appendChild(item);
+    });
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", login);
+  document.getElementById("refreshBtn").addEventListener("click", loadProducts);
+
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await db.auth.signOut();
+    dashboard.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+    message.textContent = "You have logged out.";
+  });
+
+  db.auth.onAuthStateChange(() => {
+    checkAdmin();
+  });
+
+  checkAdmin();
+</script>
+
+</body>
+</html>
