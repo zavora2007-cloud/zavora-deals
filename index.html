@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="mitgo-verification" content="cb8b668c-408f-4428-ad00-39fafd33a224" />
+<meta name="mitgo-verification" content="cb8b668c-408f-4428-ad00-39fafd33a224">
 <meta name="description" content="Discover hand-picked deals across fashion, electronics, home and more with ZAVORA Deals.">
 <title>ZAVORA Deals — Find the deal. Love the price.</title>
 
@@ -138,7 +138,15 @@ h1{
   color:#9b9daa;text-decoration:line-through;font-size:12px
 }
 .off{color:var(--green);font-size:11px;font-weight:850;margin-top:5px}
-.store{font-size:11px;color:#7b7e8a;margin-top:7px}
+.store-line{
+  display:flex;align-items:center;gap:7px;
+  margin-top:9px;min-height:20px
+}
+.store-logo{
+  width:19px;height:19px;object-fit:contain;
+  border-radius:4px;background:#fff;border:1px solid #eee;padding:2px
+}
+.store-name{font-size:11px;color:#666b78;font-weight:650}
 .buy{
   display:block;text-align:center;background:#171923;color:#fff;
   padding:10px;border-radius:9px;font-size:12px;
@@ -158,6 +166,13 @@ h1{
 }
 .how b{display:block;margin:8px 0}
 .how p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.how-brand{
+  display:flex;align-items:center;gap:9px;margin-bottom:12px
+}
+.how-brand-mark{
+  font-size:17px;font-weight:950;letter-spacing:1.6px;color:#171923
+}
+.how-brand-mark span{color:var(--purple)}
 .num{
   width:30px;height:30px;border-radius:9px;background:var(--purple2);
   color:var(--purple);display:grid;place-items:center;font-weight:900
@@ -203,152 +218,156 @@ footer{
 }
 </style>
 </head>
-
 <body>
+</body>
+</html>
 
 <div class="top">
-HAND-PICKED DEALS • MULTIPLE STORES • CHECK THE FINAL PRICE BEFORE YOU BUY
+  HAND-PICKED DEALS • MULTIPLE STORES • CHECK THE FINAL PRICE BEFORE YOU BUY
 </div>
 
 <header>
-<div class="wrap nav">
-  <a class="logo" href="#">ZAVORA<span>.</span></a>
-  <nav class="navlinks">
-    <a href="#deals">Today's deals</a>
-    <a href="#categories">Categories</a>
-    <a href="#how">How it works</a>
-  </nav>
-  <div class="search">
-    <span>⌕</span>
-    <input id="search" placeholder="Search deals..." aria-label="Search deals">
+  <div class="wrap nav">
+    <a class="logo" href="#">ZAVORA<span>.</span></a>
+    <nav class="navlinks">
+      <a href="#deals">Today's deals</a>
+      <a href="#categories">Categories</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="search">
+      <span>⌕</span>
+      <input id="search" placeholder="Search deals..." aria-label="Search deals">
+    </div>
   </div>
-</div>
 </header>
 
 <main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">The deal-finding destination</div>
+        <h1>Discover the best deal.<br>
+          <span style="color:#5b4bdb">Love the price.</span>
+        </h1>
+        <p>
+          Discover hand-picked discounts across fashion, tech, home,
+          beauty and more. Compare the offer, then shop directly
+          from the retailer.
+        </p>
+        <a class="cta" href="#deals">Explore deals&nbsp; →</a>
+      </div>
 
-<section class="hero">
-<div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow">The deal-finding destination</div>
-    <h1>Discover the best deal.<br>
-      <span style="color:#5b4bdb">Love the price.</span>
-    </h1>
-    <p>
-      Discover hand-picked discounts across fashion, tech, home,
-      beauty and more. Compare the offer, then shop directly
-      from the retailer.
+      <div class="hero-art">
+        <div class="deal-big">
+          <small>ZAVORA DEAL RADAR</small>
+          <strong>Big finds.<br>Small prices.</strong>
+          <p>Useful products, worthwhile offers, all in one place.</p>
+        </div>
+        <div class="mini-row">
+          <div class="mini">✦ Fashion finds</div>
+          <div class="mini">⚡ Tech deals</div>
+          <div class="mini">⌂ Home picks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="categories">
+    <div class="section-head">
+      <div>
+        <h2>Shop by category</h2>
+        <div class="sub">Browse the kind of deal you're looking for.</div>
+      </div>
+    </div>
+
+    <div class="categories" id="chips">
+      <button class="chip active" data-cat="All">All deals</button>
+      <button class="chip" data-cat="Fashion">Fashion</button>
+      <button class="chip" data-cat="Electronics">Electronics</button>
+      <button class="chip" data-cat="Shoes">Shoes</button>
+      <button class="chip" data-cat="Home">Home</button>
+      <button class="chip" data-cat="Beauty">Beauty</button>
+      <button class="chip" data-cat="Accessories">Accessories</button>
+    </div>
+  </section>
+
+  <section class="section wrap" id="deals">
+    <div class="section-head">
+      <div>
+        <h2>Today's picks</h2>
+        <div class="sub">Live offers from products published by ZAVORA.</div>
+      </div>
+      <div class="sub" id="count"></div>
+    </div>
+
+    <div class="status" id="status">Loading deals...</div>
+    <div class="grid" id="products"></div>
+
+    <p class="note">
+      Always verify the current price, seller, delivery charges, size/colour
+      and return policy on the retailer's website before purchasing.
+      Prices and availability may change.
     </p>
-    <a class="cta" href="#deals">Explore deals&nbsp; →</a>
-  </div>
+  </section>
 
-  <div class="hero-art">
-    <div class="deal-big">
-      <small>ZAVORA DEAL RADAR</small>
-      <strong>Big finds.<br>Small prices.</strong>
-      <p>Useful products, worthwhile offers, all in one place.</p>
+  <section class="section wrap" id="how">
+    <div class="section-head">
+      <div>
+        <div class="how-brand">
+          <div class="how-brand-mark">ZAVORA<span>.</span></div>
+        </div>
+        <h2>How ZAVORA works</h2>
+        <div class="sub">Simple discovery. Checkout stays with the retailer.</div>
+      </div>
     </div>
-    <div class="mini-row">
-      <div class="mini">✦ Fashion finds</div>
-      <div class="mini">⚡ Tech deals</div>
-      <div class="mini">⌂ Home picks</div>
+
+    <div class="how">
+      <div>
+        <div class="num">1</div>
+        <b>Discover a deal</b>
+        <p>Browse curated offers and filter by category or search for a product.</p>
+      </div>
+      <div>
+        <div class="num">2</div>
+        <b>Check the retailer</b>
+        <p>Open the original product page to confirm the latest price and availability.</p>
+      </div>
+      <div>
+        <div class="num">3</div>
+        <b>Shop there</b>
+        <p>Complete payment and delivery with the retailer. ZAVORA does not take the order.</p>
+      </div>
     </div>
-  </div>
-</div>
-</section>
-
-<section class="section wrap" id="categories">
-<div class="section-head">
-  <div>
-    <h2>Shop by category</h2>
-    <div class="sub">Browse the kind of deal you're looking for.</div>
-  </div>
-</div>
-
-<div class="categories" id="chips">
-  <button class="chip active" data-cat="All">All deals</button>
-  <button class="chip" data-cat="Fashion">Fashion</button>
-  <button class="chip" data-cat="Electronics">Electronics</button>
-  <button class="chip" data-cat="Shoes">Shoes</button>
-  <button class="chip" data-cat="Home">Home</button>
-  <button class="chip" data-cat="Beauty">Beauty</button>
-  <button class="chip" data-cat="Accessories">Accessories</button>
-</div>
-</section>
-
-<section class="section wrap" id="deals">
-<div class="section-head">
-  <div>
-    <h2>Today's picks</h2>
-    <div class="sub">Live offers from products published by ZAVORA.</div>
-  </div>
-  <div class="sub" id="count"></div>
-</div>
-
-<div class="status" id="status">Loading deals...</div>
-<div class="grid" id="products"></div>
-
-<p class="note">
-  Always verify the current price, seller, delivery charges, size/colour
-  and return policy on the retailer's website before purchasing.
-  Prices and availability may change.
-</p>
-</section>
-
-<section class="section wrap" id="how">
-<div class="section-head">
-  <div>
-    <h2>How ZAVORA works</h2>
-    <div class="sub">Simple discovery. Checkout stays with the retailer.</div>
-  </div>
-</div>
-
-<div class="how">
-  <div>
-    <div class="num">1</div>
-    <b>Discover a deal</b>
-    <p>Browse curated offers and filter by category or search for a product.</p>
-  </div>
-  <div>
-    <div class="num">2</div>
-    <b>Check the retailer</b>
-    <p>Open the original product page to confirm the latest price and availability.</p>
-  </div>
-  <div>
-    <div class="num">3</div>
-    <b>Shop there</b>
-    <p>Complete payment and delivery with the retailer. ZAVORA does not take the order.</p>
-  </div>
-</div>
-</section>
-
+  </section>
 </main>
 
 <footer>
-<div class="wrap">
-  <div class="foot">
-    <div>
-      <div class="logo">ZAVORA<span>.</span></div>
-      <p>
-        Deals worth discovering. ZAVORA is an independent deal-discovery
-        concept and is not affiliated with Amazon, Flipkart or Myntra.
-      </p>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">ZAVORA<span>.</span></div>
+        <p>
+          Deals worth discovering. ZAVORA is an independent deal-discovery
+          concept and is not affiliated with Amazon, Flipkart or Myntra.
+        </p>
+      </div>
+      <div class="footlinks">
+        <a href="#deals">Deals</a>
+        <a href="#categories">Categories</a>
+        <a href="mailto:hello@zavora.example">Contact</a>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="#deals">Deals</a>
-      <a href="#categories">Categories</a>
-      <a href="mailto:hello@zavora.example">Contact</a>
-    </div>
-  </div>
 
-  <div class="disclosure">
-    Affiliate disclosure: Some links may be affiliate links. If you buy
-    through them, ZAVORA may earn a commission at no extra cost to you.
-    Only approved affiliate links should be published. Prices and
-    availability should be checked on the retailer's website.
+    <div class="disclosure">
+      Affiliate disclosure: Some links may be affiliate links. If you buy
+      through them, ZAVORA may earn a commission at no extra cost to you.
+      Only approved affiliate links should be published. Prices and
+      availability should be checked on the retailer's website.
+    </div>
   </div>
-</div>
 </footer>
+</body>
+</html>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -402,19 +421,39 @@ function getStore(product) {
   return retailer?.name || "Retailer";
 }
 
+function getStoreLogo(storeName) {
+  const name = String(storeName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  const domains = {
+    amazon: "amazon.in",
+    flipkart: "flipkart.com",
+    myntra: "myntra.com",
+    hm: "hm.com",
+    ajio: "ajio.com"
+  };
+
+  const domain = domains[name];
+  return domain
+    ? `https://www.google.com/s2/favicons?domain=${domain}&sz=64`
+    : "";
+}
+
 function getEmoji(categoryName) {
   const cat = String(categoryName || "").toLowerCase();
+
   if (cat.includes("fashion") || cat.includes("cloth")) return "👕";
   if (cat.includes("electronic") || cat.includes("tech")) return "🎧";
   if (cat.includes("shoe") || cat.includes("footwear")) return "👟";
   if (cat.includes("home") || cat.includes("kitchen")) return "🏠";
   if (cat.includes("beauty")) return "🧴";
   if (cat.includes("accessor")) return "🎒";
+
   return "🛍️";
 }
 
 function matchesCategory(product) {
   if (category === "All") return true;
+
   const productCategory = String(product.category || "").toLowerCase();
   return productCategory === category.toLowerCase();
 }
@@ -422,7 +461,9 @@ function matchesCategory(product) {
 function createCard(product) {
   const title = escapeHTML(product.title || "Product");
   const brand = escapeHTML(product.brand || "Product");
-  const store = escapeHTML(getStore(product));
+  const storeName = getStore(product);
+  const store = escapeHTML(storeName);
+
   const imageURL = safeURL(product.image_url);
   const destination = safeURL(product.affiliate_url || product.product_url);
 
@@ -445,7 +486,6 @@ function createCard(product) {
     ? `<span class="now">${formatPrice(dealPrice)}</span>`
     : '<span class="sub">Price unavailable</span>';
 
-  let discountHTML = "";
   let tagHTML = "";
   let savingHTML = "";
 
@@ -453,10 +493,22 @@ function createCard(product) {
     const discount = Math.round(
       ((originalPrice - dealPrice) / originalPrice) * 100
     );
+
     tagHTML = `<span class="tag">${discount}% OFF</span>`;
     savingHTML = `<div class="off">Save ${formatPrice(originalPrice - dealPrice)}</div>`;
     priceHTML += `<span class="was">${formatPrice(originalPrice)}</span>`;
   }
+
+  const logoURL = getStoreLogo(storeName);
+
+  const storeHTML = `
+    <div class="store-line" aria-label="Available from ${store}">
+      ${logoURL
+        ? `<img class="store-logo" src="${logoURL}" alt="${store} logo" loading="lazy" onerror="this.style.display='none'">`
+        : ""}
+      <span class="store-name">Available on ${store}</span>
+    </div>
+  `;
 
   const buttonHTML = destination
     ? `<a class="buy" href="${escapeHTML(destination)}"
@@ -474,7 +526,7 @@ function createCard(product) {
         <div class="name">${title}</div>
         <div class="prices">${priceHTML}</div>
         ${savingHTML}
-        <div class="store">Store: ${store}</div>
+        ${storeHTML}
         ${buttonHTML}
       </div>
     </article>
@@ -578,6 +630,7 @@ document.querySelectorAll(".chip").forEach(button => {
     document.querySelectorAll(".chip").forEach(item => {
       item.classList.remove("active");
     });
+
     button.classList.add("active");
     category = button.dataset.cat;
     renderProducts();
@@ -588,6 +641,5 @@ search.addEventListener("input", renderProducts);
 
 loadProducts();
 </script>
-
 </body>
 </html>
