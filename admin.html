@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZAVORA Admin Dashboard</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -25,26 +24,27 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 header h2 { margin: 0; color: #e8bd61; }
 
 main {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 20px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 16px;
 }
 
 .panel {
   background: white;
-  padding: 25px;
+  padding: 22px;
   border-radius: 12px;
   box-shadow: 0 2px 12px #00000012;
   margin-bottom: 20px;
 }
 
 input, button {
-  box-sizing: border-box;
   padding: 12px;
   margin: 7px 0;
   width: 100%;
@@ -60,23 +60,55 @@ button {
 }
 
 button:hover { background: #444; }
-button:disabled { opacity: .6; cursor: wait; }
+button:disabled { opacity: .6; cursor: not-allowed; }
 
 .hidden { display: none !important; }
 .muted { color: #777; }
+.success { color: #16865b; }
+.warning { color: #a66a00; }
 
-.product {
+.product, .retailer {
   border-bottom: 1px solid #eee;
-  padding: 12px 0;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
 }
 
-#message {
-  margin-top: 12px;
+.retailer:last-child, .product:last-child {
+  border-bottom: 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #eee;
+  font-size: 12px;
+  margin: 4px 4px 4px 0;
+}
+
+.status.approved { background: #d9f5e7; color: #126b40; }
+.status.pending { background: #fff0c2; color: #805500; }
+.status.rejected { background: #ffe0e0; color: #a22; }
+
+.retailer-name {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#message, .error {
   color: #b33;
   overflow-wrap: anywhere;
 }
 
 .success { color: #16865b !important; }
+
+@media (min-width: 650px) {
+  .retailer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 25px;
+  }
+}
 </style>
 </head>
 
@@ -111,9 +143,19 @@ button:disabled { opacity: .6; cursor: wait; }
   <div class="panel">
     <h2>Welcome to ZAVORA!</h2>
     <p>You are logged in as an administrator.</p>
-
     <button id="refreshBtn">Refresh Products</button>
     <button id="logoutBtn">Logout</button>
+  </div>
+
+  <div class="panel">
+    <h2>Retailer Management</h2>
+    <p class="muted">
+      View affiliate approval and product-feed connection status.
+    </p>
+    <p id="retailerCount" class="muted">Loading retailers...</p>
+    <div id="retailers" class="retailer-grid"></div>
+    <p id="retailerMessage" class="error"></p>
+    <button id="refreshRetailersBtn">Refresh Retailers</button>
   </div>
 
   <div class="panel">
@@ -123,22 +165,15 @@ button:disabled { opacity: .6; cursor: wait; }
   </div>
 
 </section>
-
 </main>
 
 <script>
-
-// ==========================================
-// SUPABASE CONNECTION
-// ==========================================
-
 const SUPABASE_URL = "https://qcnomwakexdwtsvaicja.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Doe2RkJE10Un1pz4KIF8jQ_0SouhNwt";
 
 const loginPanel = document.getElementById("loginPanel");
 const dashboard = document.getElementById("dashboard");
 const message = document.getElementById("message");
-
 const loginForm = document.getElementById("loginForm");
 const loginBtn = document.getElementById("loginBtn");
 
@@ -146,19 +181,12 @@ let db;
 let checkingSession = false;
 
 if (!window.supabase) {
-  message.textContent =
-    "Supabase library failed to load. Check your internet connection.";
+  message.textContent = "Supabase library failed to load.";
 } else {
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
-// ==========================================
-// CHECK ADMIN ACCOUNT
-// ==========================================
-
+// ADMIN VERIFICATION
 async function checkAdmin() {
   if (!db || checkingSession) return;
 
@@ -195,41 +223,26 @@ async function checkAdmin() {
     loginPanel.classList.add("hidden");
     dashboard.classList.remove("hidden");
 
-    await loadProducts();
+    await Promise.all([loadProducts(), loadRetailers()]);
 
   } catch (error) {
-    console.error("Admin check error:", error);
-
+    console.error(error);
     loginPanel.classList.remove("hidden");
     dashboard.classList.add("hidden");
-
-    message.textContent =
-      "Admin verification error: " + error.message;
-
+    message.textContent = "Admin verification error: " + error.message;
   } finally {
     checkingSession = false;
   }
 }
 
-// ==========================================
 // LOGIN
-// ==========================================
-
 async function login(event) {
   event.preventDefault();
 
-  if (!db) {
-    message.textContent = "Supabase connection is unavailable.";
-    return;
-  }
+  if (!db) return;
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    message.textContent = "Please enter your email and password.";
-    return;
-  }
 
   loginBtn.disabled = true;
   loginBtn.textContent = "Signing in...";
@@ -237,29 +250,21 @@ async function login(event) {
 
   try {
     const { error } = await db.auth.signInWithPassword({
-      email,
-      password
+      email, password
     });
 
     if (error) throw error;
 
-    message.textContent = "Login successful. Checking administrator access...";
     await checkAdmin();
-
   } catch (error) {
-    console.error("Login error:", error);
     message.textContent = "Login failed: " + error.message;
-
   } finally {
     loginBtn.disabled = false;
     loginBtn.textContent = "Login";
   }
 }
 
-// ==========================================
 // LOAD PRODUCTS
-// ==========================================
-
 async function loadProducts() {
   const list = document.getElementById("products");
   const count = document.getElementById("productCount");
@@ -269,7 +274,7 @@ async function loadProducts() {
 
   const { data, error } = await db
     .from("products")
-    .select("id, title, deal_price, is_published, created_at")
+    .select("id, title, deal_price, is_published, created_at, external_product_id")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -279,7 +284,7 @@ async function loadProducts() {
 
   count.textContent = data.length + " products in database";
 
-  if (data.length === 0) {
+  if (!data.length) {
     list.textContent = "No products yet.";
     return;
   }
@@ -294,52 +299,147 @@ async function loadProducts() {
     const details = document.createElement("p");
     details.textContent =
       "Deal price: ₹" + (product.deal_price ?? "Not set") +
-      " | Published: " +
-      (product.is_published ? "Yes" : "No");
+      " | Published: " + (product.is_published ? "Yes" : "No");
 
-    const button = document.createElement("button");
+    item.append(title, details);
 
-    button.textContent = product.is_published
-      ? "Unpublish"
-      : "Publish";
+    const isTestProduct =
+      product.external_product_id === "TEST001";
 
-    button.addEventListener("click", async () => {
+    if (isTestProduct) {
+      const warning = document.createElement("p");
+      warning.className = "warning";
+      warning.textContent = "Test product — publishing disabled.";
+      item.appendChild(warning);
+    } else {
+      const button = document.createElement("button");
+      button.textContent = product.is_published ? "Unpublish" : "Publish";
 
-      // Keep the test product unpublished.
-      // It must not be published as a real deal.
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        button.textContent = "Updating...";
 
-      button.disabled = true;
-      button.textContent = "Updating...";
+        const { error } = await db
+          .from("products")
+          .update({ is_published: !product.is_published })
+          .eq("id", product.id);
 
-      const { error: updateError } = await db
-        .from("products")
-        .update({ is_published: !product.is_published })
-        .eq("id", product.id);
+        if (error) alert("Update failed: " + error.message);
 
-      if (updateError) {
-        alert("Update failed: " + updateError.message);
-      }
+        await loadProducts();
+      });
 
-      await loadProducts();
-    });
+      item.appendChild(button);
+    }
 
-    item.append(title, details, button);
     list.appendChild(item);
   });
 }
 
-// ==========================================
-// BUTTON EVENTS
-// ==========================================
+// LOAD RETAILERS
+async function loadRetailers() {
+  const list = document.getElementById("retailers");
+  const count = document.getElementById("retailerCount");
+  const errorBox = document.getElementById("retailerMessage");
 
+  list.innerHTML = "";
+  errorBox.textContent = "";
+  count.textContent = "Loading retailers...";
+
+  const { data, error } = await db
+    .from("retailer_integrations")
+    .select(`
+      id,
+      program_name,
+      approval_status,
+      feed_type,
+      sync_enabled,
+      last_sync_at,
+      last_sync_status,
+      retailers (
+        name,
+        affiliate_network,
+        is_active
+      )
+    `)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    count.textContent = "Could not load retailers.";
+    errorBox.textContent = error.message;
+    return;
+  }
+
+  count.textContent = data.length + " retailers configured";
+
+  if (!data.length) {
+    list.textContent = "No retailer integrations found.";
+    return;
+  }
+
+  data.forEach(record => {
+    const card = document.createElement("div");
+    card.className = "retailer";
+
+    const name = document.createElement("div");
+    name.className = "retailer-name";
+    name.textContent =
+      record.retailers?.name || record.program_name || "Unknown retailer";
+
+    const network = document.createElement("p");
+    network.className = "muted";
+    network.textContent =
+      "Affiliate network: " +
+      (record.retailers?.affiliate_network || "Not specified");
+
+    const approval = document.createElement("span");
+    approval.className = "status " + (record.approval_status || "");
+    approval.textContent =
+      "Approval: " + (record.approval_status || "Not set");
+
+    const feed = document.createElement("p");
+    feed.textContent =
+      "Feed type: " + (record.feed_type || "Unknown");
+
+    const sync = document.createElement("p");
+    sync.textContent =
+      "Automatic sync: " + (record.sync_enabled ? "Enabled" : "Off");
+
+    const active = document.createElement("p");
+    active.textContent =
+      "Retailer active: " +
+      (record.retailers?.is_active ? "Yes" : "No");
+
+    const lastSync = document.createElement("p");
+    lastSync.className = "muted";
+    lastSync.textContent = record.last_sync_at
+      ? "Last sync: " + new Date(record.last_sync_at).toLocaleString()
+      : "Last sync: Never";
+
+    const syncResult = document.createElement("p");
+    syncResult.className = "muted";
+    syncResult.textContent =
+      "Last result: " + (record.last_sync_status || "No sync recorded");
+
+    card.append(
+      name, network, approval, feed, sync, active, lastSync, syncResult
+    );
+
+    list.appendChild(card);
+  });
+}
+
+// EVENTS
 loginForm.addEventListener("submit", login);
 
 document.getElementById("refreshBtn")
   .addEventListener("click", loadProducts);
 
+document.getElementById("refreshRetailersBtn")
+  .addEventListener("click", loadRetailers);
+
 document.getElementById("logoutBtn")
   .addEventListener("click", async () => {
-
     const { error } = await db.auth.signOut();
 
     if (error) {
@@ -352,11 +452,7 @@ document.getElementById("logoutBtn")
     message.textContent = "You have logged out.";
   });
 
-// ==========================================
-// AUTHENTICATION SESSION
-// ==========================================
-
-db?.auth.onAuthStateChange((event, session) => {
+db?.auth.onAuthStateChange((event) => {
   if (event === "SIGNED_OUT") {
     dashboard.classList.add("hidden");
     loginPanel.classList.remove("hidden");
@@ -364,8 +460,6 @@ db?.auth.onAuthStateChange((event, session) => {
 });
 
 checkAdmin();
-
 </script>
-
 </body>
 </html>
